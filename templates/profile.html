@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+        }
+
+        .profile-container{
+            width:350px;
+            background:white;
+            border-radius:20px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-image{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            overflow:hidden;
+            margin:auto;
+            border:5px solid #007bff;
+            box-shadow:0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .profile-image img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        h1{
+            margin-top:20px;
+            color:#333;
+        }
+
+        p{
+            color:#666;
+            margin-top:8px;
+            margin-bottom:25px;
+        }
+
+        .menu-btn{
+            display:block;
+            width:100%;
+            text-decoration:none;
+            background:#007bff;
+            color:white;
+            padding:14px;
+            margin-top:15px;
+            border-radius:12px;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .menu-btn:hover{
+            background:#0056b3;
+            transform:translateY(-2px);
+        }
+
+        .logout{
+            background:#dc3545;
+        }
+
+        .logout:hover{
+            background:#a71d2a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <!-- Profile Image -->
+
+        <div class="profile-image">
+            <img src="/static/profile.png" alt="Profile">
+        </div>
+
+        <!-- Title -->
+
+        <h1>My Profile</h1>
+
+        <p>Welcome to your chatbot profile page</p>
+
+        <!-- Options -->
+
+        <a href="/" class="menu-btn">
+            🔙 Back to Chatbot
+        </a>
+
+        <a href="/history" class="menu-btn">
+            📜 History
+        </a>
+
+        <a href="/logout" class="menu-btn logout">
+            🚪 Log Out
+        </a>
+
+    </div>
+
+</body>
+</html>

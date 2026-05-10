@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Signup</title>
+
+    <style>
+
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#0f172a;
+            font-family:Arial;
+        }
+
+        .box{
+            width:350px;
+            padding:40px;
+            background:#1e293b;
+            border-radius:20px;
+            color:white;
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        button:disabled{
+            background:gray;
+        }
+
+        .msg{
+            margin-top:15px;
+            font-size:14px;
+        }
+
+        #otpBox,
+        #passwordBox{
+            display:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Signup</h2>
+
+    <!-- EMAIL SECTION -->
+
+    <div id="emailBox">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Email"
+        >
+
+        <button
+            onclick="sendOTP()"
+            id="sendBtn"
+        >
+            Send OTP
+        </button>
+
+    </div>
+
+    <!-- OTP SECTION -->
+
+    <div id="otpBox">
+
+        <input
+            type="text"
+            id="otp"
+            placeholder="Enter OTP"
+        >
+
+        <button onclick="verifyOTP()">
+            Verify OTP
+        </button>
+
+    </div>
+
+    <!-- PASSWORD SECTION -->
+
+    <div id="passwordBox">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Create Password"
+        >
+
+        <button onclick="registerUser()">
+            Register
+        </button>
+
+    </div>
+
+    <p class="msg" id="msg"></p>
+
+</div>
+
+<script>
+
+async function sendOTP(){
+
+    let email = document.getElementById("email").value;
+
+    let btn = document.getElementById("sendBtn");
+
+    let msg = document.getElementById("msg");
+
+    btn.disabled = true;
+
+    btn.innerText = "Sending...";
+
+    let res = await fetch("/api/send-otp", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            email: email
+        })
+
+    });
+
+    let data = await res.json();
+
+    if(data.success){
+
+        msg.innerText = "OTP Sent Successfully ✅";
+
+        // SHOW OTP BOX
+        document.getElementById("otpBox").style.display = "block";
+
+        // HIDE EMAIL BOX
+        document.getElementById("emailBox").style.display = "none";
+
+    }else{
+
+        msg.innerText = data.message;
+    }
+
+    btn.disabled = false;
+
+    btn.innerText = "Send OTP";
+}
+
+async function verifyOTP(){
+
+    let otp = document.getElementById("otp").value;
+
+    let msg = document.getElementById("msg");
+
+    let res = await fetch("/api/verify-otp", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            otp: otp
+        })
+
+    });
+
+    let data = await res.json();
+
+    if(data.success){
+
+        msg.innerText = "OTP Verified Successfully ✅";
+
+        // SHOW PASSWORD BOX
+        document.getElementById("passwordBox").style.display = "block";
+
+        // HIDE OTP BOX
+        document.getElementById("otpBox").style.display = "none";
+
+    }else{
+
+        msg.innerText = data.message;
+    }
+}
+
+async function registerUser(){
+
+    let password = document.getElementById("password").value;
+
+    let msg = document.getElementById("msg");
+
+    let res = await fetch("/api/register", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            password: password
+        })
+
+    });
+
+    let data = await res.json();
+
+    if(data.success){
+
+        msg.innerText = "Registration Successful ✅";
+
+        // REDIRECT TO LOGIN
+        setTimeout(() => {
+
+            window.location.href = "/login";
+
+        }, 1500);
+
+    }else{
+
+        msg.innerText = data.message;
+    }
+}
+
+</script>
+
+</body>
+
+</html>

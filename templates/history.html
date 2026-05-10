@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat History</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            padding:20px;
+        }
+
+        .history-container{
+            width:500px;
+            background:white;
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#007bff;
+        }
+
+        .history-box{
+            background:#f5f7fb;
+            border-radius:12px;
+            padding:15px;
+            height:300px;
+            overflow-y:auto;
+            border:1px solid #ddd;
+            margin-bottom:20px;
+        }
+
+        .history-item{
+            background:white;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:10px;
+            border-left:5px solid #007bff;
+        }
+
+        /* Buttons */
+
+        .btn{
+            display:block;
+            width:100%;
+            text-align:center;
+            text-decoration:none;
+            padding:14px;
+            border-radius:12px;
+            font-size:17px;
+            margin-top:15px;
+            transition:0.3s;
+            color:white;
+        }
+
+        .back-btn{
+            background:#007bff;
+        }
+
+        .back-btn:hover{
+            background:#0056b3;
+        }
+
+        .delete-btn{
+            background:#dc3545;
+            border:none;
+            cursor:pointer;
+        }
+
+        .delete-btn:hover{
+            background:#a71d2a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="history-container">
+
+        <h1>📜 Chat History</h1>
+
+        <div class="history-box" id="historyBox">
+
+            <div class="history-item">
+                Hello 👋
+            </div>
+
+            <div class="history-item">
+                Tell me about dosa recipe
+            </div>
+
+            <div class="history-item">
+                How to make biryani?
+            </div>
+
+        </div>
+
+        <!-- Delete History Button -->
+
+        <button class="btn delete-btn" onclick="deleteHistory()">
+            🗑 Delete History
+        </button>
+
+        <!-- Back Button -->
+
+        <a href="/profile" class="btn back-btn">
+            🔙 Back
+        </a>
+
+    </div>
+
+<script>
+
+    function deleteHistory(){
+
+        const historyBox = document.getElementById("historyBox");
+
+        historyBox.innerHTML = `
+            <div class="history-item">
+                No chat history available.
+            </div>
+        `;
+    }
+
+</script>
+
+</body>
+</html>

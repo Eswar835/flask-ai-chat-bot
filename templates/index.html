@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Flask Chatbot</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            padding:20px;
+        }
+
+        /* Floating Profile Logo */
+        .profile-logo{
+            position:fixed;
+            left:20px;
+            bottom:20px;
+            width:75px;
+            height:75px;
+            border-radius:50%;
+            overflow:hidden;
+            border:4px solid white;
+            background:white;
+            box-shadow:0 6px 20px rgba(0,0,0,0.3);
+            animation:float 3s ease-in-out infinite;
+            cursor:pointer;
+            transition:0.3s;
+            text-decoration:none;
+        }
+
+        .profile-logo:hover{
+            transform:scale(1.1);
+        }
+
+        .profile-logo img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+
+        @keyframes float{
+            0%{
+                transform:translateY(0px);
+            }
+            50%{
+                transform:translateY(-10px);
+            }
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        /* Chat Container */
+        .chat-container{
+            width:400px;
+            height:620px;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            display:flex;
+            flex-direction:column;
+        }
+
+        /* Header */
+        .chat-header{
+            background:#007bff;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:24px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        /* Chat Body */
+        .chat-body{
+            flex:1;
+            padding:15px;
+            overflow-y:auto;
+            background:#f5f7fb;
+        }
+
+        /* Messages */
+        .message{
+            margin-bottom:15px;
+            padding:12px 15px;
+            border-radius:15px;
+            max-width:80%;
+            word-wrap:break-word;
+            animation:fadeIn 0.3s ease;
+            white-space:pre-wrap;
+            line-height:1.5;
+        }
+
+        .user{
+            background:#007bff;
+            color:white;
+            margin-left:auto;
+            border-bottom-right-radius:5px;
+        }
+
+        .bot{
+            background:white;
+            color:#333;
+            border:1px solid #ddd;
+            border-bottom-left-radius:5px;
+        }
+
+        /* Footer */
+        .chat-footer{
+            display:flex;
+            padding:12px;
+            background:white;
+            border-top:1px solid #ddd;
+            gap:10px;
+        }
+
+        .chat-footer input{
+            flex:1;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            outline:none;
+            font-size:16px;
+            width:100%;
+        }
+
+        .chat-footer input:focus{
+            border-color:#007bff;
+        }
+
+        .chat-footer button{
+            padding:12px 18px;
+            border:none;
+            background:#007bff;
+            color:white;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            transition:0.3s;
+            white-space:nowrap;
+        }
+
+        .chat-footer button:hover{
+            background:#0056b3;
+        }
+
+        /* Animation */
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        .chat-body::-webkit-scrollbar{
+            width:6px;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb{
+            background:#bbb;
+            border-radius:10px;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width:500px){
+            .chat-container{
+                width:95%;
+                height:90vh;
+            }
+
+            .profile-logo{
+                width:60px;
+                height:60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CLICKABLE PROFILE LOGO -->
+    <a href="/profile" class="profile-logo">
+        <img src="/static/profile.png" alt="Profile Logo">
+    </a>
+
+    <!-- CHATBOT -->
+    <div class="chat-container">
+
+        <div class="chat-header">
+            AI Chatbot
+        </div>
+
+        <div class="chat-body" id="chat-body">
+            <div class="message bot">
+                Hello 👋 How can I help you?
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Type your message..."
+                onkeypress="handleKey(event)"
+            >
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+<script>
+    function addMessage(text, sender){
+        const chatBody = document.getElementById("chat-body");
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", sender);
+        msgDiv.innerText = text;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function sendMessage(){
+        const input = document.getElementById("user-input");
+        const message = input.value.trim();
+
+        if(message === "") return;
+
+        addMessage(message, "user");
+        input.value = "";
+
+        try{
+            const response = await fetch("/chat", {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    message:message
+                })
+            });
+
+            const data = await response.json();
+            addMessage(data.reply || "No reply received", "bot");
+        }catch(error){
+            addMessage("Server error. Please try again.", "bot");
+        }
+    }
+
+    function handleKey(event){
+        if(event.key === "Enter"){
+            sendMessage();
+        }
+    }
+</script>
+
+</body>
+</html>
