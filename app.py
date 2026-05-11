@@ -40,8 +40,8 @@ with app.app_context():
 # EMAIL CONFIG
 # =========================================================
 
-SENDER_EMAIL = os.getenv("ek5098179@gmail.com", "")
-APP_PASSWORD = os.getenv("dbbmngarahumjjec", "")
+SENDER_EMAIL = "ek5098179@gmail.com"
+APP_PASSWORD = "dbbmngarahumjjec"
 
 def send_otp(email, otp):
     try:
